@@ -1,3 +1,4 @@
+import DashboardPage from "./dashboard/page";
 import LandingPage from "./Landing Page/page";
 
 export default function Home() {
