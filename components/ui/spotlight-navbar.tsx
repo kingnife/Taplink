@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { animate } from "framer-motion";
+import { useRouter } from "next/navigation";
 import { cn } from "@/lib/utils";
 import AnimatedButton from "@/components/ui/animated-button";
 import Tapline from "@/public/Tapline.png";
@@ -13,6 +14,7 @@ export interface NavItem {
 
 export interface NavButton {
   label: string;
+  href?: string;
 }
 
 export interface SpotlightNavbarProps {
@@ -37,6 +39,7 @@ export function SpotlightNavbar({
   defaultActiveIndex = 0,
 }: SpotlightNavbarProps) {
   const navRef = useRef<HTMLDivElement>(null);
+  const router = useRouter();
 
   const [activeIndex, setActiveIndex] = useState(defaultActiveIndex);
   const [hoverX, setHoverX] = useState<number | null>(null);
@@ -151,16 +154,16 @@ export function SpotlightNavbar({
         ref={navRef}
         className={cn(
           "spotlight-nav spotlight-nav-bg glass-border spotlight-nav-shadow",
-          "relative h-16 w-320 shadow-[3px_3px_0px_0px_#000000] border-[1.5px] transition-all duration-300 overflow-hidden",
+          "relative min-h-16 w-full max-w-full shadow-[3px_3px_0px_0px_#000000] border-[1.5px] transition-all duration-300 overflow-hidden",
         )}
       >
         {/* Main Navbar Content */}
 
-        <div className="relative flex items-center h-full gap-54 px-2 z-[10]">
+        <div className="relative flex min-h-16 flex-wrap items-center justify-between gap-x-4 gap-y-2 px-2 py-2 z-[10] sm:px-4 lg:gap-x-8">
           {/* Logo */}
 
-          <div className="flex items-center px-4 gap-2">
-            <img src="Tapline.png" alt="TAPLINE" className="h-5 w-auto" />
+          <div className="flex shrink-0 items-center gap-2 px-2 sm:px-0">
+            <img src={Tapline.src} alt="TAPLINE" className="h-5 w-auto" />
             <span className="font-bold text-lg text-black dark:text-white">
               TAPLINE
             </span>
@@ -168,7 +171,7 @@ export function SpotlightNavbar({
 
           {/* Navigation Links */}
 
-          <ul className="relative flex items-center h-full gap-10">
+          <ul className="relative order-3 flex w-full items-center justify-center gap-1 overflow-x-auto sm:order-none sm:w-auto sm:gap-3 lg:gap-6">
             {items.map((item, idx) => (
               <li
                 key={idx}
@@ -178,12 +181,10 @@ export function SpotlightNavbar({
                   href={item.href}
                   data-index={idx}
                   onClick={(e) => {
-                    e.preventDefault();
-
                     handleItemClick(item, idx);
                   }}
                   className={cn(
-                    "px-4 py-2 text-md font-medium transition-colors duration-200 rounded-full",
+                    "whitespace-nowrap px-2 py-2 text-base font-medium transition-colors duration-200 rounded-full sm:px-3",
                     "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 dark:focus-visible:ring-white/30",
 
                     activeIndex === idx
@@ -199,14 +200,19 @@ export function SpotlightNavbar({
 
           {/* Navbar Buttons */}
           {buttons.length > 0 && (
-            <div className="flex items-center gap-2 ml-4">
+            <div className="flex shrink-0 items-center gap-1 sm:gap-2">
               {buttons.map((button, index) => (
                 <AnimatedButton
                   key={button.label}
+                  onClick={() => {
+                    if (button.href) {
+                      router.push(button.href);
+                    }
+                  }}
                   className={
                     index === 1
-                      ? "bg-yellow-400 border-2 border-black rounded-none px-6 py-2 font-semibold text-black shadow-[3px_3px_0px_0px_#000000] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_0px_#000000] active:translate-x-[4px] active:translate-y-[4px] active:shadow-none transition-all"
-                      : "bg-transparent border-2 border-black rounded-none px-6 py-2 font-semibold text-black hover:translate-x-[2px] hover:translate-y-[2px] active:translate-x-[4px] active:translate-y-[4px] active:shadow-none transition-all"
+                      ? "bg-yellow-400 h-10 text-[11px] border-2 border-black rounded-none px-3 py-2 font-semibold text-black shadow-[3px_3px_0px_0px_#000000] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_0px_#000000] active:translate-x-[4px] active:translate-y-[4px] active:shadow-none transition-all sm:h-12 sm:px-5"
+                      : "bg-transparent h-10 text-[11px] border-2 border-black rounded-none px-3 py-2 font-semibold text-black hover:translate-x-[2px] hover:translate-y-[2px] active:translate-x-[4px] active:translate-y-[4px] active:shadow-none transition-all sm:h-12 sm:px-5"
                   }
                 >
                   {button.label}

@@ -1,44 +1,25 @@
+import { RefreshCw } from "lucide-react";
 import {
-  RefreshCw,
-} from "lucide-react";
-
-const stats = [
-  {
-    label: "TODAY'S SALES",
-    value: "₦2,450,000.00",
-    description: "+12.5% vs yesterday",
-    type: "positive",
-  },
-  {
-    label: "SUCCESSFUL TAPS",
-    value: "99.6%",
-    description: "45,210 Total Taps",
-    type: "positive",
-  },
-  {
-    label: "ACTIVE TERMINALS",
-    value: "124/128",
-    description: "4 Offline - Action Required",
-    type: "negative",
-  },
-];
+  dashboardStats,
+  reconciliationTransactions,
+} from "@/app/Data";
+import { Button } from "@/components/ui/button";
 
 export default function DashboardPage() {
   return (
-    <main className="min-h-screen bg-[#F9FAF3]">
+    <main className="min-h-screen w-full bg-[#F9FAF3]">
 
       {/* HEADER */}
-      <header className="border-b-4 border-black px-8 py-5">
+      <header className="border-b-4 border-black px-4 py-5 sm:px-6 lg:px-8">
 
-        <div className="flex items-start justify-between">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
 
           <div>
-
-            <h1 className="text-3xl font-bold tracking-tight">
+            <h1 className="text-xl font-bold sm:text-2xl">
               Lagos Bus Service - Zone A
             </h1>
 
-            <p className="mt-1 text-[10px] font-medium tracking-[0.2em] text-neutral-600">
+            <p className="mt-1 text-[9px] tracking-[0.15em] text-neutral-600">
               TRANSPORT OVERVIEW • LIVE OPERATIONS
             </p>
 
@@ -46,13 +27,11 @@ export default function DashboardPage() {
 
 
           {/* SYSTEM STATUS */}
-          <div className="flex items-center gap-2 border-2 border-black px-3 py-1.5 text-[10px] font-bold">
-
+          <Button variant="outline" className="flex w-fit items-center rounded-none gap-2 border-2 border-black px-3 py-1.5 text-[10px] font-bold border-2 border-black shadow-[5px_5px_0px_#111] cursor-pointer hover:translate-x-[-1px] hover:translate-y-[-3px] hover:shadow-[2px_2px_0px_0px_#000000] active:translate-x-[4px] active:translate-y-[-1px] active:shadow-none transition-all">
             <span className="h-2 w-2 rounded-full bg-green-500" />
 
             SYSTEM ONLINE
-
-          </div>
+          </Button>
 
         </div>
 
@@ -60,16 +39,24 @@ export default function DashboardPage() {
 
 
       {/* DASHBOARD CONTENT */}
-      <div className="p-8">
+      <div className="w-full p-4 sm:p-6 lg:p-8">
 
         {/* STAT CARDS */}
-        <section className="grid grid-cols-1 gap-4 md:grid-cols-3">
+        <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
 
-          {stats.map((stat) => (
+          {dashboardStats.map((stat) => (
 
             <div
               key={stat.label}
-              className="border-2 border-black bg-[#F9FAF3] p-3 shadow-[4px_4px_0px_#111]"
+              className="
+                w-full
+                border-2
+                border-black
+                bg-[#F9FAF3]
+                p-3
+                shadow-[4px_4px_0px_#111]
+                hover:translate-x-[-2px] hover:translate-y-[-4px] hover:shadow-[2px_2px_0px_0px_#000000] active:translate-x-[4px] active:translate-y-[4px] active:shadow-none transition-all
+              "
             >
 
               <p className="text-[9px] font-bold tracking-[0.15em] text-neutral-600">
@@ -81,11 +68,10 @@ export default function DashboardPage() {
               </p>
 
               <p
-                className={`mt-3 font-mono text-[10px] ${
-                  stat.type === "positive"
-                    ? "text-green-500"
-                    : "text-red-500"
-                }`}
+                className={`mt-3 font-mono text-[10px] ${stat.type === "positive"
+                  ? "text-green-500"
+                  : "text-red-500"
+                  }`}
               >
                 {stat.type === "positive" && "↗ "}
 
@@ -100,7 +86,7 @@ export default function DashboardPage() {
 
 
         {/* RECONCILIATION */}
-        <section className="mt-5 border-2 border-black shadow-[5px_5px_0px_#111]">
+        <section className="mt-5 w-full overflow-hidden border-2 border-black shadow-[5px_5px_0px_#111]">
 
           {/* TITLE */}
           <div className="flex items-center justify-between border-b border-black px-3 py-2">
@@ -114,30 +100,94 @@ export default function DashboardPage() {
           </div>
 
 
-          {/* TABLE HEADERS */}
-          <div className="grid grid-cols-5 border-b border-black bg-[#E9E9E2] px-3 py-2 text-[9px] font-bold tracking-[0.1em]">
+          {/* TABLE */}
+          <div className="w-full overflow-x-auto">
 
-            <span>TIME</span>
+            <div className="min-w-[600px]">
 
-            <span>TERMINAL ID</span>
+              {/* TABLE HEADERS */}
+              <div className="grid grid-cols-5 border-b border-black bg-[#E9E9E2] px-3 py-2 text-[9px] font-bold tracking-[0.1em]">
 
-            <span>ROUTE</span>
+                <span>TIME</span>
 
-            <span>AMOUNT</span>
+                <span>TERMINAL ID</span>
 
-            <span>STATUS</span>
+                <span>ROUTE</span>
 
-          </div>
+                <span>AMOUNT</span>
+
+                <span>STATUS</span>
+
+              </div>
 
 
-          {/* TABLE BODY */}
-          <div className="min-h-8 px-3 py-2">
+              {/* TABLE BODY */}
+              {reconciliationTransactions.map((transaction) => (
+
+                <div
+                  key={`${transaction.time}-${transaction.terminalId}`}
+                  className="border-b
+                border-neutral-300
+                px-3
+                py-3
+                transition
+                hover:bg-[#E9E9E2]"
+                >
+
+                  <div className="hidden grid-cols-7 items-center text-[9px] md:grid">
+
+                    <span>
+                      {transaction.time}
+                    </span>
+
+                    <span>
+                      {transaction.terminalId}
+                    </span>
+
+                    <span>
+                      {transaction.route}
+                    </span>
+
+                    <span>
+                      {transaction.amount}
+                    </span>
+
+                    <span
+                      className={
+                        transaction.status === "SUCCESS"
+                          ? "font-bold text-green-500"
+                          : "font-bold text-red-500"
+                      }
+                    >
+                      {transaction.status}
+                    </span>
+
+                  </div>
+
+                </div>
+
+              ))}
+
+            </div>
 
           </div>
 
 
           {/* FOOTER */}
-          <button className="w-full border-t border-black py-2 text-center font-mono text-[10px] hover:bg-yellow-400">
+          <button
+            className="
+              w-full
+              border-t
+              border-black
+              py-2
+              text-center
+              font-mono
+              text-[10px]
+              transition
+              hover:bg-yellow-500
+              active:bg-yellow-400
+            "
+          >
             View All Transactions
           </button>
 

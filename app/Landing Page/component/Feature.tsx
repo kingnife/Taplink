@@ -20,7 +20,7 @@ const item = {
 export default function Feature() {
   return (
     <>
-      <section className="flex flex-col justify-center items-center py-16 bg-[#FFFFFF]">
+      <section id="feature" className="flex flex-col justify-center items-center py-16 bg-[#FFFFFF]">
         <Reveal>
           <div className="relative right-80 mb-16">
             <h1 className="text-4xl font-bold">The Route to Boarding</h1>

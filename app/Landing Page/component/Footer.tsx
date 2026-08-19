@@ -6,7 +6,7 @@ import Reveal from "@/components/reveal";
 
 export default function Footer() {
   return (
-    <footer className="bg-[#0B0F2F] text-white">
+    <footer id="footer" className="bg-[#0B0F2F] text-white">
       
       <div className="flex justify-between items-center px-20 py-14 border-b border-white/10">
         <Reveal>
